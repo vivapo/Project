@@ -1,7 +1,6 @@
 package Lecture_from_11_14;
 
 public abstract class Figure {
-    /* black, white */
     protected String color;
     public int convertCharToColumnIndex(char c) {
         if ('A' <= c && c <= 'H') return c - 'A';

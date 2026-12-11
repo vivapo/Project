@@ -25,7 +25,10 @@ public class ChessDesk {
     }
 
     public void showField(){
+        int column = 1;
         for(int i = 0; i<field.length; ++i){
+            System.out.print(column +" ");
+            ++column;
             for(int j = 0; j< field[0].length; ++j){
                 Figure fig = field[i][j];
                 if(fig == null){
@@ -87,13 +90,93 @@ public class ChessDesk {
                 }
             }
         }
-        if((wk==bk) && wk==1){
+        if((wk==bk) && (wk==1)){
             return 0;
         }else if((wk!=bk) && wk==1){
             return 1;
         }else{
             return 2;
         }
+    }
+
+
+    public boolean noBorder(char a1, int b1, char a2, int b2){
+        int row1 = b1 - 1;
+        int column1 = convertCharToColumnIndex(a1);
+        int row2 = b2 - 1;
+        int column2 = convertCharToColumnIndex(a2);
+        if((Math.abs(row2-row1)==2 && Math.abs(column1-column2)==1)||(Math.abs(row2-row1)==1 && Math.abs(column1-column2)==2)){
+            if(field[row2][column2]==null){
+                return true;
+            }else if(!(field[row1][column1].getColor().equals(field[row2][column2].getColor()))){
+                return true;
+            }else{
+                return false;
+            }
+        }else if(row1==row2 && column1!=column2){
+            int k = 0;
+            for(int i = Math.min(column1,column2); i<=Math.max(column1,column2); ++i){
+                if(field[row2][i]!=null) {
+                    ++k;
+                }
+                if(i==Math.max(column1,column2)){
+                    if(k==1){
+                        return true;
+                    }else if((k==2) && (!(field[row1][column1].getColor().equals(field[row2][column2].getColor())))){
+                        return true;
+                    }else{
+                        return false;
+                    }
+                }
+                if(k==2){
+                    return false;
+                }
+
+            }
+        }else if(row1!=row2 && column1==column2){
+            int k = 0;
+            for(int i = Math.min(row1,row2); i<=Math.max(row1,row2); ++i){
+                if(field[i][column2]!=null){
+                    ++k;
+                }
+                if(i==Math.max(row1,row2)){
+                    if(k==1) {
+                        return true;
+                    }if((k==2)&&(!(field[row1][column1].getColor().equals(field[row2][column2].getColor())))){
+                        return true;
+                    }else{
+                        return false;
+                    }
+                }
+                if(k==2){
+                    return false;
+                }
+            }
+        }else{
+            int k = 0;
+            for(int i = Math.min(row1,row2); i<=Math.max(row1,row2); ++i){
+                for(int j = Math.min(column1,column2); j<=Math.max(column1,column2); ++j){
+                    if(Math.abs(row1-row2)==Math.abs(column1-column2)){
+                        if(field[i][j]!=null){
+                            ++k;
+                        }
+                        if((i==Math.max(row1,row2)) && (j==Math.max(column1,column2))){
+                            if(k==1) {
+                                return true;
+                            }if((k==2)&&(!(field[row1][column1].getColor().equals(field[row2][column2].getColor())))){
+                                return true;
+                            }else{
+                                return false;
+                            }
+                        }
+                        if(k==2){
+                            return false;
+                        }
+                    }
+                }
+            }
+        }
+        return false;
     }
 
 }

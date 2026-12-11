@@ -9,14 +9,27 @@ public class Pawn extends Figure {
         int column1 = convertCharToColumnIndex(c1);
         int row2 = pos2 - 1;
         int column2 = convertCharToColumnIndex(c2);
-        if(((row2<=7 && column2<=7)&&(row2>=0 && column2>=0))&&((row2!=row1)&&(column1!=column2))){
-            if(column2==column1 && row2==row1+1){
-                return 1;
-            }else if((column2==column1+1 || column2==column1-1)&&(row2==row1+1)){
-                return 2;
+        String color = this.color;
+        if(color.equals("white")){
+            if(!((row2==row1)&&(column1==column2))){
+                if(column2==column1 && row2==row1-1){
+                    return 1;
+                }else if((column2==column1+1 || column2==column1-1)&&(row2==row1-1)){
+                    return 2;
+                }
             }
+            return 0;
+        }else{
+            if(!((row2==row1)&&(column1==column2))){
+                if(column2==column1 && row2==row1+1){
+                    return 1;
+                }else if((column2==column1+1 || column2==column1-1)&&(row2==row1+1)){
+                    return 2;
+                }
+            }
+            return 0;
         }
-        return 0;
+
 
     }
     Pawn(String color){

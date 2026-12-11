@@ -53,13 +53,17 @@ public class Game {
             System.out.println("Введите букву и цифру куда хотите сходить");
             char a1 = scanner.next().charAt(0);
             int b1 = scanner.nextInt();
+            if(!(checkingValues(a,b,a1,b1))){
+                System.out.println("Нет таких клеток поля");
+                continue;
+            }
             if(desk.getFigure(a,b) != null){
                 if(desk.getFigure(a,b).getColor().equals("white")){
-                    if((desk.getFigure(a,b).isPossibleStep(a,b,a1,b1)==1)&&){
+                    if((desk.getFigure(a,b).isPossibleStep(a,b,a1,b1)==1)&&(desk.noBorder(a,b,a1,b1))){
                         desk.setFigure(desk.getFigure(a,b),a1,b1);
                         desk.setFigure(null,a,b);
                         break;
-                    } else if(desk.getFigure(a,b).isPossibleStep(a,b,a1,b1)==2){
+                    } else if((desk.getFigure(a,b).isPossibleStep(a,b,a1,b1)==2)&&(desk.noBorder(a,b,a1,b1))){
                         if(desk.getFigure(a1,b1) != null){
                             desk.setFigure(desk.getFigure(a,b),a1,b1);
                             desk.setFigure(null,a,b);
@@ -86,11 +90,11 @@ public class Game {
                 if(desk.getFigure(simv[a],b).getColor().equals("black")){
                     int a1 = random.nextInt(8);
                     int b1 = random.nextInt(8)+1;
-                    if(desk.getFigure(simv[a],b).isPossibleStep(simv[a],b,simv[a1],b1)==1){
+                    if((desk.getFigure(simv[a],b).isPossibleStep(simv[a],b,simv[a1],b1)==1)&&(desk.noBorder(simv[a],b,simv[a1],b1))){
                         desk.setFigure(desk.getFigure(simv[a],b),simv[a1],b1);
                         desk.setFigure(null,simv[a],b);
                         break;
-                    } else if(desk.getFigure(simv[a],b).isPossibleStep(simv[a],b,simv[a1],b1)==2){
+                    } else if((desk.getFigure(simv[a],b).isPossibleStep(simv[a],b,simv[a1],b1)==2)&&(desk.noBorder(simv[a],b,simv[a1],b1))){
                         if(desk.getFigure(simv[a1],b1) != null){
                             desk.setFigure(desk.getFigure(simv[a],b),simv[a1],b1);
                             desk.setFigure(null,simv[a],b);
@@ -170,9 +174,18 @@ public class Game {
         desk.setFigure(rookWhite2,'h',8);
     }
 
-    public boolean noBorder(char a1, int b1, char a2, int b2, String myColor){
-        // прописать циклом перебор клеток от клетки где стоит эта фигура и до клетки куда хотим сходить и учесть, что, если
-        // фигура стоит в последней клетке, то она другого цвета
+    public boolean checkingValues(char a, int b, char a1, int b1){
+        int row1 = b - 1;
+        int column1 = ChessDesk.convertCharToColumnIndex(a);
+        int row2 = b1 - 1;
+        int column2 = ChessDesk.convertCharToColumnIndex(a1);
+        if(((row1>=0 && row1<=7)&&(column1>=0 && column1<=7))&&((row2>=0 && row2<=7)&&(column2>=0 && column2<=7))){
+            return true;
+        }else{
+            return false;
+        }
     }
+
+
 
 }

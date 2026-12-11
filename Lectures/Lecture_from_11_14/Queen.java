@@ -8,7 +8,7 @@ public class Queen extends Figure{
         int column1 = convertCharToColumnIndex(c1);
         int row2 = pos2 - 1;
         int column2 = convertCharToColumnIndex(c2);
-        if(((row2<=7 && column2<=7)&&(row2>=0 && column2>=0))&&((row2!=row1)&&(column1!=column2))){
+        if(!((row2==row1)&&(column1==column2))){
             if(row1==row2){
                 return 1;
             }
